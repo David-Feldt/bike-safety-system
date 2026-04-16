@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog 13 - Integration testing on the bike</title>
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #60a5fa;
+            --accent-hover: #93c5fd;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .cover {
+            width: 100%;
+            max-height: 300px;
+            overflow: hidden;
+        }
+        .cover img {
+            width: 100%;
+            object-fit: cover;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+        }
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a:hover {
+            color: var(--accent);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 2rem 0 0.75rem;
+            color: #fff;
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem;
+            color: #fff;
+        }
+        p {
+            margin-bottom: 0.8rem;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        figure {
+            margin: 1.5rem 0;
+        }
+        figcaption {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+        pre {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: var(--surface);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 3px solid var(--accent);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-muted);
+        }
+        ul, ol {
+            margin: 0.5rem 0 0.5rem 1.5rem;
+        }
+        li {
+            margin-bottom: 0.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: var(--surface);
+            font-weight: 600;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+        .callout {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .callout-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .child-page {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            transition: border-color 0.2s;
+        }
+        .child-page:hover {
+            border-color: var(--accent);
+        }
+        .child-page a {
+            font-weight: 500;
+            display: block;
+        }
+        .columns {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .column {
+            flex: 1;
+            min-width: 0;
+        }
+        .video-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+            margin: 1rem 0;
+        }
+        .video-embed iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .bookmark {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+        }
+        .database-list {
+            margin: 0.5rem 0;
+        }
+        details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        @media (max-width: 600px) {
+            .columns {
+                flex-direction: column;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a></nav>
+
+        <h1>Blog 13 - Integration testing on the bike</h1>
+        <p>Today the bike was successfully put on with lidar, switch, LEDs, and vibration motors all working together</p>
+<figure><img src="images/img_0027.png" alt=""><figcaption></figcaption></figure>
+<p>Full integration testing was done to ensure that LiDAR detections sent the proper signals to our vibration motors on the handlebars. Additionally, we confirmed that we can run the LED matrix in parallel with the vibration motors + LiDAR thus confirming the system is fully functional for the demo. Video below for the features we will be demoing:</p>
+<p>&nbsp;</p>
+<video controls src="https://prod-files-secure.s3.us-west-2.amazonaws.com/e82b7d3c-3bdc-4b6f-848e-9ec1aba896d9/a151e76a-1cf1-4b98-8683-25dba555e636/10000000_7229993497120514_838451392740931539_n.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4667OQSUBRR%2F20260416%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260416T051600Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEOz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJIMEYCIQDm3dlc1Hta1tS%2FFZ2HAMv6eg%2Bb1M5hH5JeUHGh9KQOYAIhAOTTVODPHu5tCkk0Lw8gP0Qn6K0OzGAu7NY1%2Fyp6tUU6KogECLX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1Igy7OARot7st87gspoAq3AMuFBPLSEgE5fAyyTLRoMEXpTiEhTYiNjxxGjF5Hf9LVbmpmXfvWQDHRbjK2RQQYR5D40%2B0BebhmuRTsVIkBvbXVXdl5NDbizDlTOmSzWEi1GdydvgGDjtl8HtH7pbaP4yFmCHsmhUo47k7KIm2%2FXwDEiCjfYavtQoxHffjBRfvsG%2BbbEb%2FlcKYqGjlIT9qUmNrg%2Bifkj2JSXgEEY2pdkW3151a8eKAVvO9z6OONU7yhDbuHCh%2BV4eItAiivXXy5obxSV0r7MIEcEeEE3GsbNr0AlKN%2BRJhBfbHrb1%2FoZsGYwIzRppkHiQ4zkVGN5q0X08tAJedobGVX7%2FyT71ICJ4N0J1NIiCT89wrtZnM2NSI%2Bzct9FxmYiK8m5GPFdt7sQ86OYBLM0jhaLVrV%2B07pefzDBVDJpxxlij4V%2BaaBnKrNBFYGnw5uVXarTyEedTpEsz3otXVgQRgSGPNvIfSmjg0HbCdIqm4aIIVAQQvQhRn6moiKzI%2FyAyvyZK75VLPmZuVDSxaASmXzcx%2BHOBQ6afLXeorLCQws1cOpABYX70Vtj2ikVON%2Ff0PSzl8NMdROt5RyWdWOTdbPsdXs5jQeOmgAsuTpRuM0XV7leZUQF6s0n9sxLvkwO%2Bg%2Fx8FAzCgtYHPBjqkAeHuVKlCC5vRXyMOE0yetpMDXT1FMEpOxHvKp%2FyoN9ez%2Fsg%2Fh53W0Im6GzG8F0Gi1krgrCFq5Vyjybdh0K5TcwnXPn2qbv2r0LvUqV3EDUiQhROhUYzlUbEGne1BCyBVbbJQe3avjcEt61LSuDBw%2BZ0IXPclnf5AoqvTTDpgY1%2Be9QWkABAGYUE57O5iuOmyVLgpau0f3fRqvGFgrpv%2Bh57H%2BxYY&X-Amz-Signature=5f404d6ff9557c735b28ef82e5075f0371d25e352c5f66fc50618b4e0c84669e&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"></video>
+
+    </div>
+</body>
+</html>

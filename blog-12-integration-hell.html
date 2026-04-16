@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog 12 - Integration Hell</title>
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #60a5fa;
+            --accent-hover: #93c5fd;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .cover {
+            width: 100%;
+            max-height: 300px;
+            overflow: hidden;
+        }
+        .cover img {
+            width: 100%;
+            object-fit: cover;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+        }
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a:hover {
+            color: var(--accent);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 2rem 0 0.75rem;
+            color: #fff;
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem;
+            color: #fff;
+        }
+        p {
+            margin-bottom: 0.8rem;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        figure {
+            margin: 1.5rem 0;
+        }
+        figcaption {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+        pre {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: var(--surface);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 3px solid var(--accent);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-muted);
+        }
+        ul, ol {
+            margin: 0.5rem 0 0.5rem 1.5rem;
+        }
+        li {
+            margin-bottom: 0.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: var(--surface);
+            font-weight: 600;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+        .callout {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .callout-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .child-page {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            transition: border-color 0.2s;
+        }
+        .child-page:hover {
+            border-color: var(--accent);
+        }
+        .child-page a {
+            font-weight: 500;
+            display: block;
+        }
+        .columns {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .column {
+            flex: 1;
+            min-width: 0;
+        }
+        .video-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+            margin: 1rem 0;
+        }
+        .video-embed iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .bookmark {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+        }
+        .database-list {
+            margin: 0.5rem 0;
+        }
+        details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        @media (max-width: 600px) {
+            .columns {
+                flex-direction: column;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a></nav>
+
+        <h1>Blog 12 - Integration Hell</h1>
+        <p>For the past week we have been dealing with integration issues which have halted the overall progress of getting the project demo ready. Overall, we were successfully able to establish connection from the switch to the LED matrix to indicate the turn signals and connect the LiDAR object detection readings to vibrate the motor controllers. </p>
+<p>However, we were seeing issues on vibrating only the left motor. This kicked off a week long, arduous debugging session to finally solve. This blog will outline the steps we took to identify the issue and solve it.</p>
+<p>&nbsp;</p>
+<figure><img src="images/img_0028.jpg" alt=""><figcaption></figcaption></figure>
+<h2>Issue Identification </h2>
+<p>We were sending signals via I2C to the left vibration motor, but no vibrations were felt. Signals were also sent to the right vibration motor and those were successfully detected. </p>
+<h2>Debugging Steps</h2>
+<h3>Continuity Tests</h3>
+<p>We first performed continuity tests along the entire wire connection to ensure there were no breaks in the wire or faulty connections. The wires and connections were intact according to the continuity test, however we did notice some loose connections which had to be resoldered. When retesting the motor, there was still no vibration.</p>
+<h3>Multimeter Measurements</h3>
+<p>The next step we took was to measure the differential output voltage which the motor controller was outputting to the vibration motors. We probed the positive and negative output pins of the working motor and noticed a voltage range of 0.5 - 2 V. However, when we probed the nonfunctional motor we had 0 V. This was our first clue of what the problem could be. For some reason, the motor controller was not outputting voltage to the vibration motor.</p>
+<p>We then thought this could have been a power issue to the motor controller boards. We measured the voltage going into the motor controller boards and it was a constant 5 V which both boards are rated to intake.</p>
+<h3>Scope Measurements</h3>
+<p>We then attached an oscilloscope to read the I2C pin (SDA) of both the working and nonfunctional controller board. Both boards seemed to be receiving the same I2C data. This lead us to believe the left motor controller was malfunctioning (This point happened to be a false flag which lead to many hours of debugging and believing the motor controller board was at fault). As a result, we decided to order a new motor controller board.</p>
+<h3>Motor Controller Board Debugging</h3>
+<p>When we received the new motor controller board, we replaced the ‘malfunctioning’ one and it began working again! However, we noticed that it was very inconsistent. Sometimes it would vibrate and other times it wouldn’t. Until just like the ‘malfunctioning’ one, this motor controller stopped working as well. We thought it might have been a power issue and the board was in an overcurrent fault condition, but we couldn’t even run diagnostic tests through the firmware to confirm. </p>
+<p>We tried numerous different power configurations until we isolated the motor controller board by itself powered through an Arduino and with the I2C connected to the Arduino. This configuration triggered the vibrations on the motor. This lead me to believe maybe the PCB designed to supply power to the system did not share a common ground with the Raspberry Pi which would cause communication and power issues. However, this was not the case as I measured the potential difference between the ground planes of both boards and the voltage difference was negligible. Additionally, the ground planes were connected properly through a USB-C cable.</p>
+<h3>I2C Issues</h3>
+<p>We decided to reinvestigate the I2C bus to verify that the commands were actually being sent to both motor controller boards. Since the motor controller boards have the same I2C address, an I2C MUX had to be used to effectively select which board we want to communicate with. We noticed that when we ran an I2C scanner, only the right vibration motor controller, which was on channel 0 of the MUX was being detected. The left vibration motor controller was connected on channel 2 and wasn’t detected. </p>
+<p>We decided to take a software approach first to exhaust all those options before modifying the hardware. This approach was unsuccessful so we tried some hardware techniques such as using pull-up resistors on the SCL and SDA lines of the the channels which was done to no avail. Finally, we decided to switch the channel which the left vibration motor controller was on to channel 3. The device was now finally being detected. </p>
+<p>We then took a systematic approach to reach the final integration level of testing the vibration motor fully with the LiDAR detection to great success.</p>
+<h2>Resolution</h2>
+<p>It appears that the 2nd channel of the I2C MUX is malfunctioning. This cause is unknown, but we know that channel 3 is now fully and consistently working with the left vibration motor allowing us to continue development.</p>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4 | PDP Preparation</title>
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #60a5fa;
+            --accent-hover: #93c5fd;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .cover {
+            width: 100%;
+            max-height: 300px;
+            overflow: hidden;
+        }
+        .cover img {
+            width: 100%;
+            object-fit: cover;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+        }
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a:hover {
+            color: var(--accent);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 2rem 0 0.75rem;
+            color: #fff;
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem;
+            color: #fff;
+        }
+        p {
+            margin-bottom: 0.8rem;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        figure {
+            margin: 1.5rem 0;
+        }
+        figcaption {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+        pre {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: var(--surface);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 3px solid var(--accent);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-muted);
+        }
+        ul, ol {
+            margin: 0.5rem 0 0.5rem 1.5rem;
+        }
+        li {
+            margin-bottom: 0.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: var(--surface);
+            font-weight: 600;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+        .callout {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        .callout-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .child-page {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            transition: border-color 0.2s;
+        }
+        .child-page:hover {
+            border-color: var(--accent);
+        }
+        .child-page a {
+            font-weight: 500;
+            display: block;
+        }
+        .columns {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .column {
+            flex: 1;
+            min-width: 0;
+        }
+        .video-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+            margin: 1rem 0;
+        }
+        .video-embed iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .bookmark {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+        }
+        .database-list {
+            margin: 0.5rem 0;
+        }
+        details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        @media (max-width: 600px) {
+            .columns {
+                flex-direction: column;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a></nav>
+
+        <h1>Week 4 | PDP Preparation</h1>
+        <p>This week our group needed to refine the criteria and constraints and problem scope. </p>
+<h2><strong>Constraints and Criteria</strong></h2>
+<h3><strong>Problem Scope</strong></h3>
+<p>Our goal is to create a bike safety system that helps bike riders:</p>
+<ul>
+<li>Avoid getting hit by vehicles at intersections and when they merge onto lanes, typically at right hand turns</li>
+<li>Signal to drivers in a manner in which they can recognize</li>
+<li>Improve blind spot shoulder visibility</li>
+</ul>
+<h3><strong>Constraints</strong></h3>
+<ul>
+<li>The the biker should be alerted when a car is within 1.5 meters in an intersection. This is based on the law that “when passing a cyclist, drivers are required to maintain a minimum distance of one meter where practical between their vehicle and the cyclist” (<a href="https://www.toronto.ca/wp-content/uploads/2019/05/96b6-TS_VisionZero-Cycling-Brochure_Web.pdf">Safety Guide for Cyclists, City of Toronto</a>).</li>
+<li>The solution should still allow the bike to be rideable - full range of motion of handles, breaks and pedals.</li>
+<li>The bike signaling system should be seen by car riders that are 15 m behind the bike.</li>
+<li>The safety system must be operational for at least 30 min (at least 1 charge per longest ride)</li>
+<li>Weight: Components should not be large that it will impede the rider and weight should be limited to 5 lbs.</li>
+<li>Archive</li>
+<ul>
+<li>Needs to be durable: ex. withstand vibrations, bumps, weather conditions</li>
+</ul>
+</ul>
+<h3><strong>Criteria</strong></h3>
+<ul>
+<li>Minimize cost</li>
+<li>Physical design:</li>
+<ul>
+<li>Least amount of mounted components and parts (prefer less complexity in this area)</li>
+<li>Least amount of mechanical complexity</li>
+</ul>
+<li>Output of system:</li>
+<ul>
+<li>Level of distraction done to the cyclists (interaction time)</li>
+<li>Ability to notify stakeholders (notify biker and driver or only one?)</li>
+<li>Latency of signalling and alert system.</li>
+</ul>
+<li>Inputs:</li>
+<ul>
+<li>Number of sensors - want to minimize</li>
+</ul>
+<li>Sensor Characterization</li>
+<ul>
+<li>Sensor complexity</li>
+</ul>
+<li>User Interaction</li>
+<ul>
+<li>Risk of injury during collision (sharp parts)</li>
+</ul>
+<li>Response Time:</li>
+<ul>
+<li>How early intersection collision system detects an issue</li>
+<li>How little the cyclist needs to do to avoid a collision</li>
+</ul>
+<li>Connectivity</li>
+<ul>
+<li>Compatible/connectivity with other biking tools/sensors (power meters, gps, phone etc.), a phone and apps</li>
+</ul>
+<li>Environmental</li>
+<ul>
+<li>Adaptable and can be used in different environmental conditions (night, fog, rain etc.)</li>
+<li>Ability for sensors to work during day and night</li>
+<li>Heat endurance</li>
+<li>Weather durability</li>
+<li>Adaptability to different environments (under bridge)</li>
+</ul>
+<li>Data</li>
+<ul>
+<li>Depth of information captured through driver awareness system</li>
+<li>Number of types of threats detected</li>
+<li>Number/accuracy of dangerous situations detected</li>
+<li>Statistics gathered (speed etc)</li>
+<li>Data required for algorithm - algorithm compatibility</li>
+</ul>
+<li>Archived Criteria</li>
+<ul>
+<li>Range of display of lights</li>
+<li>Compactness, ease of instalment</li>
+<li>Modularity (Compatible on multiple bikes)</li>
+<li>Difficulty to maintain bike with parts on (can you change bike parts with the system attached)</li>
+<li>Degree of visibility (system standpoint) what’s the system’s field of view sensor wise</li>
+</ul>
+<p>&nbsp;</p>
+</ul>
+
+    </div>
+</body>
+</html>
